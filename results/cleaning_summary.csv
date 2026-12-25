@@ -1,0 +1,9 @@
+step,rows_removed,rows_remaining
+Original dataset,0,70000
+Remove: ap_hi < ap_lo (systolic below diastolic),1234,68766
+Remove: ap_hi <= 0 or ap_lo <= 0 (negative/zero BP),22,68744
+Remove: ap_hi > 250 or ap_hi < 70,36,68708
+Remove: ap_lo < 40 or ap_lo > 150,40,68668
+Remove: height < 120 cm or > 210 cm,50,68618
+Remove: weight < 35 kg or > 180 kg,21,68597
+Remove: BMI < 12 or > 70,3,68594

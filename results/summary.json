@@ -1,0 +1,324 @@
+{
+  "rows_original": 70000,
+  "rows_cleaned": 68594,
+  "rows_removed": 1406,
+  "disease_rate_original": 0.4997,
+  "disease_rate_cleaned": 0.4946934134180832,
+  "train_rows": 54875,
+  "test_rows": 13719,
+  "sample_rows_svm_knn": 15000,
+  "cleaning": [
+    {
+      "step": "Original dataset",
+      "rows_removed": 0,
+      "rows_remaining": 70000
+    },
+    {
+      "step": "Remove: ap_hi < ap_lo (systolic below diastolic)",
+      "rows_removed": 1234,
+      "rows_remaining": 68766
+    },
+    {
+      "step": "Remove: ap_hi <= 0 or ap_lo <= 0 (negative/zero BP)",
+      "rows_removed": 22,
+      "rows_remaining": 68744
+    },
+    {
+      "step": "Remove: ap_hi > 250 or ap_hi < 70",
+      "rows_removed": 36,
+      "rows_remaining": 68708
+    },
+    {
+      "step": "Remove: ap_lo < 40 or ap_lo > 150",
+      "rows_removed": 40,
+      "rows_remaining": 68668
+    },
+    {
+      "step": "Remove: height < 120 cm or > 210 cm",
+      "rows_removed": 50,
+      "rows_remaining": 68618
+    },
+    {
+      "step": "Remove: weight < 35 kg or > 180 kg",
+      "rows_removed": 21,
+      "rows_remaining": 68597
+    },
+    {
+      "step": "Remove: BMI < 12 or > 70",
+      "rows_removed": 3,
+      "rows_remaining": 68594
+    }
+  ],
+  "eda": [
+    {
+      "factor": "Age group",
+      "group": "<40",
+      "patients": 1859,
+      "disease_cases": 438,
+      "disease_rate": 0.235610543302851
+    },
+    {
+      "factor": "Age group",
+      "group": "40-49",
+      "patients": 19413,
+      "disease_cases": 7281,
+      "disease_rate": 0.3750579508576727
+    },
+    {
+      "factor": "Age group",
+      "group": "50-59",
+      "patients": 34824,
+      "disease_cases": 17876,
+      "disease_rate": 0.5133241442683207
+    },
+    {
+      "factor": "Age group",
+      "group": "60+",
+      "patients": 12498,
+      "disease_cases": 8338,
+      "disease_rate": 0.6671467434789566
+    },
+    {
+      "factor": "Cholesterol",
+      "group": "1 Normal",
+      "patients": 51439,
+      "disease_cases": 22397,
+      "disease_rate": 0.4354089309667762
+    },
+    {
+      "factor": "Cholesterol",
+      "group": "2 Above normal",
+      "patients": 9293,
+      "disease_cases": 5541,
+      "disease_rate": 0.5962552458839987
+    },
+    {
+      "factor": "Cholesterol",
+      "group": "3 Well above normal",
+      "patients": 7862,
+      "disease_cases": 5995,
+      "disease_rate": 0.7625286186720936
+    },
+    {
+      "factor": "BMI category",
+      "group": "Underweight (<18.5)",
+      "patients": 625,
+      "disease_cases": 169,
+      "disease_rate": 0.2704
+    },
+    {
+      "factor": "BMI category",
+      "group": "Normal (18.5-24.9)",
+      "patients": 25423,
+      "disease_cases": 10115,
+      "disease_rate": 0.39786807221807025
+    },
+    {
+      "factor": "BMI category",
+      "group": "Overweight (25-29.9)",
+      "patients": 24620,
+      "disease_cases": 12446,
+      "disease_rate": 0.5055239642567019
+    },
+    {
+      "factor": "BMI category",
+      "group": "Obese (>=30)",
+      "patients": 17926,
+      "disease_cases": 11203,
+      "disease_rate": 0.6249581613299119
+    },
+    {
+      "factor": "Smoking",
+      "group": "Non-smoker",
+      "patients": 62558,
+      "disease_cases": 31106,
+      "disease_rate": 0.4972345663224528
+    },
+    {
+      "factor": "Smoking",
+      "group": "Smoker",
+      "patients": 6036,
+      "disease_cases": 2827,
+      "disease_rate": 0.46835652750165674
+    }
+  ],
+  "models": [
+    {
+      "model": "Random Forest",
+      "trained_on_rows": 54875,
+      "accuracy": 0.7348932137910926,
+      "roc_auc": 0.797901636992958,
+      "recall": 0.6639163105937822,
+      "precision": 0.7686796315250768,
+      "f1": 0.7124673887263815,
+      "cv_roc_auc": 0.7992337915323904,
+      "tuning_training_seconds": 109.95,
+      "best_params": "{\"max_depth\": \"10\", \"max_features\": \"sqrt\", \"min_samples_leaf\": \"2\", \"n_estimators\": \"250\"}"
+    },
+    {
+      "model": "Decision Tree",
+      "trained_on_rows": 54875,
+      "accuracy": 0.7305197171805525,
+      "roc_auc": 0.7902429808998926,
+      "recall": 0.6795344040076617,
+      "precision": 0.7518747962178024,
+      "f1": 0.7138766349353766,
+      "cv_roc_auc": 0.7921039744081902,
+      "tuning_training_seconds": 14.12,
+      "best_params": "{\"criterion\": \"entropy\", \"max_depth\": \"8\", \"min_samples_leaf\": \"23\"}"
+    },
+    {
+      "model": "SVM (RBF)",
+      "trained_on_rows": 15000,
+      "accuracy": 0.7177636853998105,
+      "roc_auc": 0.7889091795004383,
+      "recall": 0.618535435391189,
+      "precision": 0.7659186279875935,
+      "f1": 0.6843821323769156,
+      "cv_roc_auc": 0.7937464216525197,
+      "tuning_training_seconds": 79.81,
+      "best_params": "{\"C\": \"0.7792297153882993\", \"gamma\": \"0.01\"}"
+    },
+    {
+      "model": "KNN",
+      "trained_on_rows": 15000,
+      "accuracy": 0.7233034477731614,
+      "roc_auc": 0.7839529314681313,
+      "recall": 0.6659790776484455,
+      "precision": 0.7472309472640106,
+      "f1": 0.7042692427547522,
+      "cv_roc_auc": 0.7888140491713275,
+      "tuning_training_seconds": 12.71,
+      "best_params": "{\"weights\": \"uniform\", \"p\": \"1\", \"n_neighbors\": \"51\"}"
+    }
+  ],
+  "best_model": "Random Forest",
+  "risk_model": "Random Forest",
+  "risk_thresholds": {
+    "low_max": 0.35,
+    "medium_max": 0.65
+  },
+  "risk_bands": [
+    {
+      "band": "Low",
+      "threshold": "p < 0.35",
+      "patients": 5062,
+      "share_of_patients": 0.3689773307092354,
+      "mean_predicted_probability": 0.23604103166877097,
+      "observed_disease_rate": 0.21730541288028446
+    },
+    {
+      "band": "Medium",
+      "threshold": "0.35 <= p <= 0.65",
+      "patients": 4142,
+      "share_of_patients": 0.3019170493476201,
+      "mean_predicted_probability": 0.4668706911094361,
+      "observed_disease_rate": 0.48309995171414777
+    },
+    {
+      "band": "High",
+      "threshold": "p > 0.65",
+      "patients": 4515,
+      "share_of_patients": 0.3291056199431445,
+      "mean_predicted_probability": 0.8128196634323047,
+      "observed_disease_rate": 0.816389811738649
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "ap_hi",
+      "importance": 0.29097429195234725,
+      "importance_pct": 29.097429195234724
+    },
+    {
+      "feature": "bp_category",
+      "importance": 0.25071961505989915,
+      "importance_pct": 25.071961505989915
+    },
+    {
+      "feature": "ap_lo",
+      "importance": 0.13140536841326456,
+      "importance_pct": 13.140536841326455
+    },
+    {
+      "feature": "age_years",
+      "importance": 0.11090745681042793,
+      "importance_pct": 11.090745681042794
+    },
+    {
+      "feature": "cholesterol",
+      "importance": 0.09303978353574051,
+      "importance_pct": 9.30397835357405
+    },
+    {
+      "feature": "bmi",
+      "importance": 0.039948276130701114,
+      "importance_pct": 3.9948276130701115
+    },
+    {
+      "feature": "weight",
+      "importance": 0.031932970923647816,
+      "importance_pct": 3.1932970923647814
+    },
+    {
+      "feature": "height",
+      "importance": 0.018671932354461657,
+      "importance_pct": 1.8671932354461656
+    },
+    {
+      "feature": "gluc",
+      "importance": 0.013719913873833246,
+      "importance_pct": 1.3719913873833245
+    },
+    {
+      "feature": "active",
+      "importance": 0.006570828576571294,
+      "importance_pct": 0.6570828576571294
+    },
+    {
+      "feature": "gender",
+      "importance": 0.005448506917333205,
+      "importance_pct": 0.5448506917333205
+    },
+    {
+      "feature": "smoke",
+      "importance": 0.0037879241342635623,
+      "importance_pct": 0.3787924134263562
+    },
+    {
+      "feature": "alco",
+      "importance": 0.0028731313175086657,
+      "importance_pct": 0.2873131317508666
+    }
+  ],
+  "confusion_matrices": [
+    {
+      "model": "Decision Tree",
+      "true_negative": 5410,
+      "false_positive": 1522,
+      "false_negative": 2175,
+      "true_positive": 4612
+    },
+    {
+      "model": "Random Forest",
+      "true_negative": 5576,
+      "false_positive": 1356,
+      "false_negative": 2281,
+      "true_positive": 4506
+    },
+    {
+      "model": "SVM (RBF)",
+      "true_negative": 5649,
+      "false_positive": 1283,
+      "false_negative": 2589,
+      "true_positive": 4198
+    },
+    {
+      "model": "KNN",
+      "true_negative": 5403,
+      "false_positive": 1529,
+      "false_negative": 2267,
+      "true_positive": 4520
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+model,true_negative,false_positive,false_negative,true_positive
+Decision Tree,5410,1522,2175,4612
+Random Forest,5576,1356,2281,4506
+SVM (RBF),5649,1283,2589,4198
+KNN,5403,1529,2267,4520
