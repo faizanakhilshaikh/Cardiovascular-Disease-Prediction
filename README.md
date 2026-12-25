@@ -7,9 +7,8 @@ system on a large real-world dataset (70,000 rows, 11 features, balanced
 target at about 50% each).
 
 **Dataset:** [Kaggle — Cardiovascular Disease Dataset](https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset)
-Download `cardio_train.csv` from Kaggle and place it in `data/`
-(semicolon-separated). The dataset itself is not included in this
-repository.
+The dataset is included at `data/cardio_train.csv`
+(semicolon-separated), originally from Kaggle.
 
 > ⚠️ Student machine-learning project only. The risk score is **not** a
 > medical diagnosis and must not be used for clinical decisions.
